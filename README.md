@@ -23,9 +23,11 @@ npm run build:buddy   # to samo jako eksport do out-buddy/
 npm run test:e2e      # testy Playwright, z udawanym serwerem Buddy'ego
 ```
 
-Ekrany używają lokalnego serwera z `buddy-mcp/` (domyślnie `http://127.0.0.1:8787`, zmienna
-`NEXT_PUBLIC_BUDDY_URL`) i zmyślonych osób. W tym trybie aplikacja nie łączy się z bazą, więc
-logowanie i pozostałe ekrany nie działają. Zwykły `npm run build` nie zawiera tych ekranów.
+Osobę wybiera się w pasku na górze i zostaje ona ta sama na wszystkich ekranach. Zwykłe strony panelu
+(`/czlonek`, `/pracownia`) też działają, na zmyślonych danych tylko do odczytu, więc można na nich sprawdzić
+odpowiedzi Buddy'ego. Wszystko podaje lokalny serwer z `buddy-mcp/` (domyślnie `http://127.0.0.1:8787`, zmienna
+`NEXT_PUBLIC_BUDDY_URL`), a prawdziwa baza nie jest używana. Kod tego trybu jest w `src/demo/` i w plikach
+`*.demo.tsx`; zwykły `npm run build` go nie zawiera.
 
 ## Ekrany
 
