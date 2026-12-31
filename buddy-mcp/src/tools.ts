@@ -113,7 +113,7 @@ export const TOOLS: Tool[] = [
     label: "Warsztaty i wolne miejsca",
     summary: "Podaje aktualne warsztaty, ceny i wolne miejsca ze sklepu pracowni.",
     membersOnly: false,
-    description: "List the studio's current workshops, weekly classes and vouchers with prices in PLN, free places and dates. Courses in already_over have ended and can't be booked. places null means the number is unknown.",
+    description: "List the studio's current workshops, weekly classes and vouchers with prices in PLN, free places, weekday groups and dates. Courses in already_over have ended and can't be booked. places null means the number is unknown.",
     schema: z.object({ kind: z.enum(["weekly", "one-off", "voucher"]).optional().describe("weekly = zajęcia cykliczne, one-off = jednorazowe, voucher = bon podarunkowy") }),
     run({ studioId }, { kind }) {
       const state = readStudio(studioId);
@@ -125,8 +125,10 @@ export const TOOLS: Tool[] = [
         note: "Miejsca i ceny są z dnia as_of, nie na żywo. Przed zapisem trzeba je sprawdzić na stronie.",
         offers: offers.map((o) => ({
           id: o.id, title: o.title, url: o.url, kind: o.kind, price_from: o.priceFrom,
-          ...(o.variants.length ? { variants: o.variants } : { places: o.places }),
-          ...(o.unavailableVariants.length ? { sold_out: o.unavailableVariants } : {}),
+          // Sold-out groups sit next to the open ones, because models miss them in a field of their own.
+          ...(o.variants.length || o.unavailableVariants.length
+            ? { groups: [...o.variants.map((v) => (v.places === 0 ? { ...v, status: "brak miejsc" } : v)), ...o.unavailableVariants.map((name) => ({ name, places: 0, status: "brak miejsc" }))] }
+            : { places: o.places }),
           ...(o.dates.length ? { dates: o.dates } : {}),
         })),
         already_over: all.filter(isPast).map((o) => ({ title: o.title, ended: o.dates.at(-1) })),
@@ -138,7 +140,7 @@ export const TOOLS: Tool[] = [
     label: "Instrukcje obsługi panelu",
     summary: "Tłumaczy, jak samodzielnie zrobić coś w panelu.",
     membersOnly: false,
-    description: "Steps for doing something in the member panel. Use it whenever someone wants to add, submit, change, delete, sign up for or publish something: you cannot do it for them.",
+    description: "Steps for doing something in the member panel. Use it whenever someone wants to add, submit, change, delete, sign up for or publish something: you cannot do it for them. If no task matches, don't pick a similar one: say you have no instructions for it.",
     schema: z.object({ task: z.enum(TASKS) }),
     run: (_context, { task }) => ({ title: GUIDES[task].title, url: GUIDES[task].path, steps: GUIDES[task].steps, ...(GUIDES[task].note ? { note: GUIDES[task].note } : {}) }),
   }),

@@ -1,5 +1,5 @@
 // How a member does things in the panel. Written from the actual screens; update together with them.
-export const TASKS = ["add_work", "submit_firing", "pick_up_work", "report_lost_work", "delete_work", "sign_up_workshop", "publish_in_gallery", "change_password", "edit_account"] as const;
+export const TASKS = ["add_work", "submit_firing", "pick_up_work", "report_lost_work", "delete_work", "sign_up_workshop", "publish_in_gallery", "pay_bill", "change_password", "edit_account"] as const;
 export type Task = (typeof TASKS)[number];
 
 type Guide = { title: string; path: string; steps: string[]; note?: string };
@@ -42,6 +42,12 @@ export const GUIDES: Record<Task, Guide> = {
     title: "Publikowanie pracy w galerii",
     path: "/czlonek/galeria",
     steps: ["Otwórz „Galeria i outlet”.", "Kliknij „Opublikuj pracę”.", "Wpisz tytuł i dodaj zdjęcie (opcjonalnie).", "Jeśli chcesz ją sprzedać, zaznacz sprzedaż i podaj cenę.", "Kliknij „Opublikuj”."],
+  },
+  pay_bill: {
+    title: "Opłacenie rachunku",
+    path: "/czlonek/rachunek",
+    steps: ["Otwórz „Rachunek” i sprawdź kwotę „Do zapłaty”.", "Zapłać bezpośrednio w pracowni.", "Pracownia oznaczy pozycje jako opłacone."],
+    note: "W panelu nie ma płatności, a członek nie może sam oznaczyć rachunku jako opłaconego. O sposób płatności zapytaj pracownię.",
   },
   change_password: {
     title: "Zmiana hasła",

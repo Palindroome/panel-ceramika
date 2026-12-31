@@ -8,6 +8,8 @@ type Reply = { content?: string; reasoning?: string; tool_calls?: { id: string; 
 const realFetch = globalThis.fetch;
 let requests: Request_[] = [];
 let replies: Reply[] = [];
+/** The scripted model stands by an answer it gave without tools, unless a test scripts that reply too. */
+let standsBy = true;
 
 const useTool = (name: string, args: unknown = {}) => ({ content: "", tool_calls: [{ id: `c${requests.length}`, type: "function", function: { name, arguments: typeof args === "string" ? args : JSON.stringify(args) } }] });
 const chat = (message: string, extra: object = {}, token = "demo-celina") => ask(message, { token, extra });
@@ -38,7 +40,9 @@ before(async () => {
 beforeEach(() => {
   requests = [];
   globalThis.fetch = (async (_url: string, init: RequestInit) => {
-    requests.push(JSON.parse(init.body as string));
+    const request = JSON.parse(init.body as string) as Request_;
+    if (standsBy && request.messages.at(-1)!.content.includes("bez użycia narzędzi")) return streamed({ content: request.messages.at(-2)!.content });
+    requests.push(request);
     const reply = replies.shift();
     if (reply === undefined) throw new TypeError("connection refused");
     return typeof reply === "number" ? new Response("busy", { status: reply }) : streamed(reply);
@@ -47,6 +51,7 @@ beforeEach(() => {
 afterEach(() => {
   globalThis.fetch = realFetch;
   replies = [];
+  standsBy = true;
 });
 
 test("runs the chosen tool and returns the answer with its source", async () => {
@@ -142,6 +147,22 @@ test("reports thoughts and tools in the order they happen", async () => {
   const tool = events.find((e) => e.type === "tool");
   assert.equal(tool.detail, "własna glina");
   assert.ok(tool.label && tool.label !== "Nieznane narzędzie");
+});
+
+test("sends back an answer invented without tools, once", async () => {
+  standsBy = false;
+  replies = [{ content: "Kliknij „Dodaj wazon”." }, useTool("get_instructions", { task: "add_work" }), { content: "Kliknij „Nowa praca”.\nŹRÓDŁA: /czlonek" }];
+  const { data } = await chat("Dodaj wazon");
+  assert.deepEqual([data.text, data.sources.length], ["Kliknij „Nowa praca”.", 1]);
+  replies = [{ content: "Cześć!" }];
+  assert.equal((await chat("Hej!")).data.text, "Cześć!");
+  assert.equal(requests.length, 4);
+});
+
+test("names the only possible source when the model forgets to", async () => {
+  replies = [useTool("get_instructions", { task: "change_password" }), { content: "Otwórz „Moje konto”." }, useTool("get_instructions", { task: "change_password" }), useTool("get_my_bill"), { content: "Oto dwie sprawy." }];
+  assert.deepEqual((await chat("Jak zmienić hasło?")).data.sources, [{ title: "Moje konto", url: "/konto" }]);
+  assert.deepEqual((await chat("Hasło i rachunek?")).data.sources, []);
 });
 
 test("asks again without thinking when the model only thought", async () => {
