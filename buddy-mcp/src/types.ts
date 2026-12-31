@@ -1,4 +1,4 @@
-import type { DocStatus } from "@/lib/buddy-api";
+import type { ChatResponse, ChatTurn, DocStatus } from "@/lib/buddy-api";
 
 /** One imported page. Buddy only ever sees approved ones. */
 export type Doc = {
@@ -30,6 +30,10 @@ export type Offer = {
 export type Settings = { enabled: boolean; disabledTools: string[] };
 export type Question = { id: number; authorId: string; text: string; createdAt: string };
 
+export type SavedMessage = ChatTurn & Partial<ChatResponse> & { at: string };
+/** Private to the member. The studio never gets these. */
+export type SavedConversation = { id: string; memberId: string; messages: SavedMessage[] };
+
 export type StudioState = {
   fetchedAt: string | null;
   importedAt: string | null;
@@ -37,6 +41,7 @@ export type StudioState = {
   offers: Offer[];
   settings: Settings;
   questions: Question[];
+  conversations: SavedConversation[];
 };
 
 export type Studio = { id: string; name: string; website: string; contact: string };

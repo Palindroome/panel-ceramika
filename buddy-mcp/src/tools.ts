@@ -113,12 +113,13 @@ export const TOOLS: Tool[] = [
     label: "Warsztaty i wolne miejsca",
     summary: "Podaje aktualne warsztaty, ceny i wolne miejsca ze sklepu pracowni.",
     membersOnly: false,
-    description: "List the studio's current workshops, weekly classes and vouchers with prices in PLN, free places and dates. Past courses are left out. places null means the number is unknown.",
+    description: "List the studio's current workshops, weekly classes and vouchers with prices in PLN, free places and dates. Courses in already_over have ended and can't be booked. places null means the number is unknown.",
     schema: z.object({ kind: z.enum(["weekly", "one-off", "voucher"]).optional().describe("weekly = zajęcia cykliczne, one-off = jednorazowe, voucher = bon podarunkowy") }),
     run({ studioId }, { kind }) {
       const state = readStudio(studioId);
       const approved = new Set(approvedDocs(studioId).map((d) => d.id));
-      const offers = state.offers.filter((o) => approved.has(o.id) && !isPast(o) && (!kind || o.kind === kind));
+      const all = state.offers.filter((o) => approved.has(o.id) && (!kind || o.kind === kind));
+      const offers = all.filter((o) => !isPast(o));
       return {
         as_of: state.fetchedAt?.slice(0, 10) ?? null,
         note: "Miejsca i ceny są z dnia as_of, nie na żywo. Przed zapisem trzeba je sprawdzić na stronie.",
@@ -128,6 +129,7 @@ export const TOOLS: Tool[] = [
           ...(o.unavailableVariants.length ? { sold_out: o.unavailableVariants } : {}),
           ...(o.dates.length ? { dates: o.dates } : {}),
         })),
+        already_over: all.filter(isPast).map((o) => ({ title: o.title, ended: o.dates.at(-1) })),
       };
     },
   }),
@@ -156,7 +158,7 @@ export const TOOLS: Tool[] = [
           return {
             title: w.tytul, status: w.status, started: w.utworzono,
             ready_for_pickup: last?.status === "do odbioru" && !last.zgubiony,
-            firing: last ? { stage: last.etap, status: last.status, submitted: last.data, due: last.termin, express: last.asap, ...(last.zgubiony ? { lost: "zgłoszona jako zaginiona, pracownia szuka" } : {}) } : null,
+            firing: last ? { stage: last.etap, status: last.status, submitted: last.data, expected_by: last.termin, express: last.asap, ...(last.zgubiony ? { lost: "zgłoszona jako zaginiona, pracownia szuka" } : {}) } : null,
           };
         }),
         url: "/czlonek",

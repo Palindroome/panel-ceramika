@@ -4,13 +4,14 @@ import { DATA_DIR, SITES, siteDir } from "./config.ts";
 import { readSite } from "./import-site.ts";
 import type { Doc, StudioState } from "./types.ts";
 
-const EMPTY: StudioState = { fetchedAt: null, importedAt: null, docs: [], offers: [], settings: { enabled: true, disabledTools: [] }, questions: [] };
+const EMPTY: StudioState = { fetchedAt: null, importedAt: null, docs: [], offers: [], settings: { enabled: true, disabledTools: [] }, questions: [], conversations: [] };
 
 /** One JSON file per studio. Stands in for the database tables the studio page will need later. */
 const fileOf = (studioId: string) => join(DATA_DIR, "studios", `${studioId}.json`);
 
 export function readStudio(studioId: string): StudioState {
-  return existsSync(fileOf(studioId)) ? JSON.parse(readFileSync(fileOf(studioId), "utf8")) : structuredClone(EMPTY);
+  const saved = existsSync(fileOf(studioId)) ? JSON.parse(readFileSync(fileOf(studioId), "utf8")) : {};
+  return { ...structuredClone(EMPTY), ...saved };
 }
 
 /** Reads, changes and writes in one synchronous step, so concurrent requests can't overwrite each other. */

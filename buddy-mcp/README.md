@@ -35,7 +35,7 @@ The model has to support tool calling.
 
 ## Rules the code keeps
 
-- Tools only read. For changes, `get_instructions` returns the steps the member takes in the panel. The only thing the backend saves is a member's unanswered question.
+- Tools only read. For changes, `get_instructions` returns the steps the member takes in the panel. The backend only saves a member's conversations, which stay private to them, and passes unanswered questions to the studio.
 - Who is asking comes from the token, never from the model or the request body. Guests don't see member tools at all.
 - Amounts come from `src/lib/rachunek.ts`, the same code as the bill page.
 - Website text belongs to the studio. Keep it in `data/` and get the studio's consent before using it publicly.
@@ -43,10 +43,14 @@ The model has to support tool calling.
 
 To connect the real panel, replace `readPanel` in `src/panel.ts`, the token check in `src/app.ts` and the JSON files in `src/store.ts`.
 
+## Demo panel
+
+`/rest/v1/<table>` answers the panel's own database queries with the same made-up data Buddy uses, so its answers can be compared with the real screens. It is read-only, supports only the query forms the panel needs, and shows members their own rows and owners their whole studio.
+
 ## Checks
 
 ```bash
 npm run typecheck
 npm test
-npm run eval -- --show   # 25 Polish questions to the configured model, on made-up data
+npm run eval -- --show   # 27 Polish questions to the configured model, on made-up data
 ```
