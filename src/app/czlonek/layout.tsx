@@ -1,25 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Hammer, Receipt, GraduationCap, CalendarDays, BookOpen, Sparkles, Images, KeyRound, LogOut } from "lucide-react";
+import { KeyRound, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
+import { navCzlonek } from "@/components/nawigacja";
 import { Chronione, useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
-const nav = [
-  { href: "/czlonek", label: "Moje prace", icon: Hammer },
-  { href: "/czlonek/rachunek", label: "Rachunek", icon: Receipt },
-  { href: "/czlonek/kursy", label: "Kursy", icon: GraduationCap },
-  { href: "/czlonek/warsztaty", label: "Warsztaty", icon: CalendarDays },
-  { href: "/czlonek/wiki", label: "Wiki", icon: BookOpen },
-  { href: "/czlonek/buddy", label: "Buddy", icon: Sparkles },
-  { href: "/czlonek/galeria", label: "Galeria i outlet", icon: Images },
-];
 
 function DolaczDoPracowni() {
   const { odswiezProfil, wyloguj } = useAuth();
@@ -104,7 +95,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     .slice(0, 2)
     .toUpperCase();
   return (
-    <AppShell nav={nav} rola="Członek" uzytkownik={{ imie, inicjaly, opis: profil?.abonament || "", avatarUrl: profil?.avatar_url ?? null }}>
+    <AppShell nav={navCzlonek} rola="Członek" uzytkownik={{ imie, inicjaly, opis: profil?.abonament || "", avatarUrl: profil?.avatar_url ?? null }}>
       {children}
     </AppShell>
   );
