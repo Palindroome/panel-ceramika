@@ -1,0 +1,3 @@
+node_modules/
+# Downloaded studio content and local state. Never commit it: the text belongs to the studio.
+data/

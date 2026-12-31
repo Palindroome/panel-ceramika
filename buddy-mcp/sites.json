@@ -1,0 +1,18 @@
+{
+  "dwa-wypaly": {
+    "name": "Dwa Wypały",
+    "website": "https://dwawypaly.pl",
+    "contact": "https://dwawypaly.pl/kontakt/",
+    "source": "download",
+    "offerCategory": "warsztaty-ceramiczne",
+    "skipPages": ["przykladowa-strona", "shop-right-sidebar", "shop-full-width", "koszyk", "moje-konto", "zamowienie", "zamowienie-2", "chodo-login", "sklep", "sklep-2", "blog"]
+  },
+  "przykladowa": {
+    "name": "Pracownia Przykładowa",
+    "website": "https://pracownia.example",
+    "contact": "https://pracownia.example/kontakt/",
+    "source": "fixture",
+    "offerCategory": "warsztaty-ceramiczne",
+    "skipPages": ["koszyk"]
+  }
+}
