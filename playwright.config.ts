@@ -16,7 +16,7 @@ export default defineConfig({
   },
   webServer: {
     command: "npm run build:buddy && node tests/e2e/serve.mjs out-buddy",
-    env: { NEXT_PUBLIC_BUDDY_URL: "http://127.0.0.1:8787" },
+    env: { NEXT_PUBLIC_BUDDY_URL: "http://127.0.0.1:9" },
     // Not a literal: tsconfig targets ES2017, which has no named groups.
     wait: { stdout: new RegExp("Serving on port (?<e2e_server_port>\\d+)") },
     timeout: 180_000,

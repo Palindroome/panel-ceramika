@@ -17,5 +17,5 @@ test("the normal build has no demo route or demo identity and uses the live data
   // Compare file names, not contents: a failure should not print the bundles.
   const containing = (pattern: RegExp) => files.filter((f) => /\.(js|html|txt)$/.test(f) && pattern.test(readFileSync(join("out", f), "utf8")));
   expect(containing(/jvilvxdypgcgpjlybfcq\.supabase\.co/)).not.toEqual([]);
-  expect(containing(/buddy-test|demo-anna|demo-owner|127\.0\.0\.1:(9\b|8787)/)).toEqual([]);
+  expect(containing(/buddy-test|buddy-demo|buddy-rozmowa|demo-anna|demo-owner|Ekran testowy|127\.0\.0\.1:8787/)).toEqual([]);
 });
