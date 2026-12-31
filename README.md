@@ -15,6 +15,18 @@ npm run dev
 
 Aplikacja: http://localhost:3000
 
+### Testowe ekrany Buddy'ego
+
+```bash
+npm run dev:buddy     # /buddy-test (członek) i /buddy-test/pracownia (właściciel)
+npm run build:buddy   # to samo jako eksport do out-buddy/
+npm run test:e2e      # testy Playwright, z udawanym serwerem Buddy'ego
+```
+
+Ekrany używają lokalnego serwera z `buddy-mcp/` (domyślnie `http://127.0.0.1:8787`, zmienna
+`NEXT_PUBLIC_BUDDY_URL`) i zmyślonych osób. W tym trybie aplikacja nie łączy się z bazą, więc
+logowanie i pozostałe ekrany nie działają. Zwykły `npm run build` nie zawiera tych ekranów.
+
 ## Ekrany
 
 - `/` — wybór typu konta
