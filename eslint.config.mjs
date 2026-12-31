@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "out-buddy/**",
     // Separate package with its own checks:
     "buddy-mcp/**",
   ]),

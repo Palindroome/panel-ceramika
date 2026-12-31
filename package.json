@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:buddy": "NEXT_PUBLIC_BUDDY_DEMO=1 next dev",
     "build": "next build",
+    "build:buddy": "NEXT_PUBLIC_BUDDY_DEMO=1 next build",
     "start": "next start",
     "lint": "eslint"
   },
