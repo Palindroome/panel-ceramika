@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BuddyScreen, type BuddyAnswer } from "@/components/buddy-chat";
+import { BuddyChat, BuddyScreen, type BuddyAnswer } from "@/components/buddy-chat";
+import { StatusBadge } from "@/components/status-badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/auth";
 import type { Pytanie, Tresc } from "@/lib/types";
@@ -56,11 +58,27 @@ export default function Buddy() {
     return { text: "Nie mam tego jeszcze w bazie pracowni. Przekazałam pytanie pracowni. Odpowiedź pojawi się tutaj i w FAQ.", sources: [], forwarded: true };
   }
 
+  const mojePytania = (
+    <Card className="h-fit">
+      <CardHeader><CardTitle className="text-base">Moje pytania do pracowni</CardTitle></CardHeader>
+      <CardContent className="space-y-3">
+        {pytania.length === 0 && <p className="text-sm text-muted-foreground">Jeszcze nic nie pytałaś. Pytania bez odpowiedzi w bazie trafiają tutaj.</p>}
+        {pytania.map((p) => (
+          <div key={p.id} className="space-y-1 border-b pb-3 text-sm last:border-b-0">
+            <div className="flex items-start justify-between gap-2">
+              <span className="min-w-0 font-medium wrap-anywhere">{p.tresc}</span>
+              <StatusBadge value={p.status === "odpowiedziane" ? "opłacone" : "do zapłaty"}>{p.status}</StatusBadge>
+            </div>
+            {p.odpowiedz ? <p className="text-muted-foreground">{p.odpowiedz}</p> : <p className="text-xs text-muted-foreground">Czeka na odpowiedź pracowni.</p>}
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  );
+
   return (
-    <BuddyScreen
-      name={profil?.imie.split(" ")[0] ?? null}
-      ask={odpowiedz}
-      questions={pytania.map((p) => ({ id: p.id, text: p.tresc, status: p.status, answer: p.odpowiedz }))}
-    />
+    <BuddyScreen side={mojePytania}>
+      <BuddyChat name={profil?.imie.split(" ")[0] ?? null} ask={odpowiedz} />
+    </BuddyScreen>
   );
 }

@@ -153,6 +153,7 @@ export function BuddyPanel({ token }: { token: string }) {
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState<Section | null>(null);
   const [error, setError] = useState<{ section: Section; message: string } | null>(null);
+  const [previewKey, setPreviewKey] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -319,7 +320,15 @@ export function BuddyPanel({ token }: { token: string }) {
           <h2 id="buddy-podglad" className="font-medium">Podgląd rozmowy</h2>
           <p className="mt-1 mb-3 text-sm text-muted-foreground">Pytasz jako gość, więc Buddy nie zna danych członków i nie zapisuje pytań.</p>
           {studio.enabled ? (
-            <BuddyChat ai name={null} className="h-[32rem]" ask={(message, history) => sendChat(null, { message, history, studio: studio.studio.id })} />
+            <BuddyChat
+              key={previewKey}
+              ai
+              name={null}
+              className="h-[32rem]"
+              autoFocus={previewKey > 0}
+              onNew={() => setPreviewKey((n) => n + 1)}
+              ask={(message, { history, ...options }) => sendChat(null, { message, history, studio: studio.studio.id }, options)}
+            />
           ) : (
             <Card><PustyStan ikona={PowerOff} tytul="Buddy jest wyłączony" opis="Włącz go w ustawieniach, aby wypróbować rozmowę." /></Card>
           )}
