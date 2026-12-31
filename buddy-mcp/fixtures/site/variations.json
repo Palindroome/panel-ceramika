@@ -1,0 +1,23 @@
+[
+ {
+  "id": 11,
+  "parent": 10,
+  "slug": "zajecia-co-tydzien",
+  "name": "Zajęcia co tydzień",
+  "type": "variation",
+  "permalink": "https://pracownia.example/shop/zajecia-co-tydzien/",
+  "variation": "Termin: Wtorek 18:00 &#8211; 20:00",
+  "short_description": "",
+  "description": "",
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "2 w magazynie"
+  },
+  "prices": {
+   "price": "32000",
+   "currency_minor_unit": 2
+  },
+  "categories": [],
+  "attributes": []
+ }
+]

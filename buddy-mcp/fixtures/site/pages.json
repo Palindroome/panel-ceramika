@@ -1,0 +1,46 @@
+[
+ {
+  "slug": "kontakt",
+  "link": "https://pracownia.example/kontakt/",
+  "modified": "2026-11-02T10:00:00",
+  "title": {
+   "rendered": "Kontakt"
+  },
+  "content": {
+   "rendered": "<script>alert(\"x\")</script><h2>Pracownia Przykładowa</h2><p>ul. Zmyślona 7, Przykładowo</p><p>Telefon: 000 000 000</p><p>Jesteśmy otwarci od wtorku do piątku w godzinach 12:00&#8211;20:00, a w soboty od 10:00 do 16:00. W niedziele i poniedziałki pracownia jest nieczynna.</p><form><input>Wyślij</form>"
+  }
+ },
+ {
+  "slug": "zasady",
+  "link": "https://pracownia.example/zasady/",
+  "modified": "2026-11-02T10:00:00",
+  "title": {
+   "rendered": "Zasady pracowni"
+  },
+  "content": {
+   "rendered": "<h2>Odbiór prac</h2><p>Prace po wypale czekają na półce odbiorczej 30 dni. Później oddajemy je na cele charytatywne.</p><h2>Własna glina</h2><p>Możesz przynieść własną glinę, jeśli wypala się w temperaturze 1240 stopni. Podpisz opakowanie i pokaż je instruktorce przed pierwszym wypałem.</p><ul><li>Fartuchy są na wieszaku</li><li>Gąbki leżą przy zlewie</li></ul>"
+  }
+ },
+ {
+  "slug": "koszyk",
+  "link": "https://pracownia.example/koszyk/",
+  "modified": "2026-11-02T10:00:00",
+  "title": {
+   "rendered": "Koszyk"
+  },
+  "content": {
+   "rendered": "<p>Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. Twój koszyk jest pusty. </p>"
+  }
+ },
+ {
+  "slug": "pusta",
+  "link": "https://pracownia.example/pusta/",
+  "modified": "2026-11-02T10:00:00",
+  "title": {
+   "rendered": "Pusta strona"
+  },
+  "content": {
+   "rendered": "<p></p>"
+  }
+ }
+]

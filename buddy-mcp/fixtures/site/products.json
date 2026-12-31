@@ -1,0 +1,178 @@
+[
+ {
+  "id": 10,
+  "parent": 0,
+  "slug": "zajecia-co-tydzien",
+  "name": "Zajęcia co tydzień &#8211; dorośli",
+  "type": "variable",
+  "permalink": "https://pracownia.example/shop/zajecia-co-tydzien/",
+  "variation": "",
+  "short_description": "",
+  "description": "<p>Cztery spotkania w miesiącu po dwie godziny. Cena obejmuje glinę, szkliwa i dwa wypały.</p>",
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": ""
+  },
+  "prices": {
+   "price": "32000",
+   "currency_minor_unit": 2
+  },
+  "categories": [
+   {
+    "slug": "warsztaty-ceramiczne"
+   },
+   {
+    "slug": "warsztaty-cykliczne"
+   }
+  ],
+  "attributes": [
+   {
+    "terms": [
+     {
+      "name": "Wtorek 18:00 – 20:00"
+     },
+     {
+      "name": "Czwartek 18:00 – 20:00"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "parent": 0,
+  "slug": "kurs-wrzesien",
+  "name": "Intensywny kurs toczenia",
+  "type": "simple",
+  "permalink": "https://pracownia.example/shop/kurs-wrzesien/",
+  "variation": "",
+  "short_description": "",
+  "description": "<p>Trzy dni przy kole: 11-13 września 2026.</p>",
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "4 w magazynie"
+  },
+  "prices": {
+   "price": "90000",
+   "currency_minor_unit": 2
+  },
+  "categories": [
+   {
+    "slug": "warsztaty-ceramiczne"
+   },
+   {
+    "slug": "warsztaty-jednorazowe"
+   }
+  ],
+  "attributes": []
+ },
+ {
+  "id": 30,
+  "parent": 0,
+  "slug": "kurs-marzec",
+  "name": "Kurs toczenia dla początkujących",
+  "type": "simple",
+  "permalink": "https://pracownia.example/shop/kurs-marzec/",
+  "variation": "",
+  "short_description": "",
+  "description": "<p>Spotkania 6 i 13 marca 2027, od 10:00 do 14:00.</p>",
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "3 w magazynie"
+  },
+  "prices": {
+   "price": "45000",
+   "currency_minor_unit": 2
+  },
+  "categories": [
+   {
+    "slug": "warsztaty-ceramiczne"
+   },
+   {
+    "slug": "warsztaty-jednorazowe"
+   }
+  ],
+  "attributes": []
+ },
+ {
+  "id": 40,
+  "parent": 0,
+  "slug": "voucher",
+  "name": "Voucher podarunkowy",
+  "type": "simple",
+  "permalink": "https://pracownia.example/shop/voucher/",
+  "variation": "",
+  "short_description": "",
+  "description": "<p>Voucher na jedno spotkanie z gliną, ważny 6 miesięcy.</p>",
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": ""
+  },
+  "prices": {
+   "price": "20000",
+   "currency_minor_unit": 2
+  },
+  "categories": [
+   {
+    "slug": "warsztaty-ceramiczne"
+   },
+   {
+    "slug": "voucher"
+   }
+  ],
+  "attributes": []
+ },
+ {
+  "id": 50,
+  "parent": 0,
+  "slug": "impreza-firmowa",
+  "name": "Warsztaty dla firm",
+  "type": "simple",
+  "permalink": "https://pracownia.example/shop/impreza-firmowa/",
+  "variation": "",
+  "short_description": "",
+  "description": "<p>Wycena indywidualna dla grup.</p>",
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": ""
+  },
+  "prices": {
+   "price": "0",
+   "currency_minor_unit": 2
+  },
+  "categories": [
+   {
+    "slug": "warsztaty-ceramiczne"
+   },
+   {
+    "slug": "warsztaty-jednorazowe"
+   }
+  ],
+  "attributes": []
+ },
+ {
+  "id": 60,
+  "parent": 0,
+  "slug": "kubek-w-kropki",
+  "name": "Kubek w kropki",
+  "type": "simple",
+  "permalink": "https://pracownia.example/shop/kubek-w-kropki/",
+  "variation": "",
+  "short_description": "",
+  "description": "<p>Kubek 250 ml.</p>",
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "2 w magazynie"
+  },
+  "prices": {
+   "price": "9000",
+   "currency_minor_unit": 2
+  },
+  "categories": [
+   {
+    "slug": "kubki"
+   }
+  ],
+  "attributes": []
+ }
+]

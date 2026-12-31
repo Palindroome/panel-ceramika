@@ -52,9 +52,17 @@ export function findDates(text: string, fetchedAt: string): string[] {
 
 const STOP = new Set("jak jaka jaki jakie czy gdzie kiedy ile mogę można jest są się dla moja moje mój przez przy oraz albo lub nie tak the and pracownia pracowni pracownię proszę chcę chciałbym chciałabym macie".split(" "));
 
-/** Lower-cased word stems. Polish endings vary, so words are cut to a common prefix. */
-export function stems(text: string): string[] {
+/** Lower-cased words without Polish diacritics, short words and filler. */
+export function words(text: string): string[] {
   return (text.toLowerCase().match(/[\p{L}\d]+/gu) ?? [])
     .filter((w) => w.length >= 3 && !STOP.has(w))
-    .map((w) => (w.length <= 4 ? w : w.slice(0, Math.max(4, Math.min(6, w.length - 2)))));
+    .map((w) => w.replaceAll("ł", "l").normalize("NFD").replace(/\p{M}/gu, ""));
+}
+
+/** Whether two words are probably forms of the same Polish word: a shared beginning and a short differing end. */
+export function sameWord(a: string, b: string): boolean {
+  let shared = 0;
+  while (shared < a.length && a[shared] === b[shared]) shared++;
+  const [short, long] = a.length < b.length ? [a.length, b.length] : [b.length, a.length];
+  return shared >= Math.min(4, Math.max(3, short - 1)) && short - shared <= 2 && long - shared <= 4;
 }
